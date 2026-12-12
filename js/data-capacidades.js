@@ -34,16 +34,16 @@ window.CC_CAPACIDADES = {
       fuentes: [["MinTIC: Centro de Operaciones de Ciberseguridad en Manizales, $10.000 M (jul. 2023)", "https://mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/276750:Manizales-sera-la-capital-mundial-de-la-ciberseguridad-Mauricio-Lizcano-Ministro-TIC"]]
     },
     {
-      id: "CAL-01", corto: "INNTERFAZ", nodo: "CDT INNTERFAZ (UNAL) – CDT INNVESTIGA (UAM)", enfoque: "Materiales",
+      id: "CAL-01", corto: "INNTERFAZ", nodo: "Proyecto INNTERFAZ (laboratorio de la UNAL) – CDT INNVESTIGA (UAM)", enfoque: "Materiales",
       tipo: "cdt", territorio: "Área Metropolitana Centro Sur", lin: ["L-9", "L-8"],
       lineas: ["Materiales funcionales", "Manufactura avanzada 4.0", "Sensores e IoT industrial"],
-      diferencial: "Dos centros de desarrollo tecnológico que trabajan juntos: INNTERFAZ, de la Universidad Nacional sede Manizales, e INNVESTIGA, de la UAM. Abren sus laboratorios y especialistas a las empresas con retos técnicos y conectan la investigación en materiales con la infraestructura IoT de FUTURA.",
+      diferencial: "INNTERFAZ es un proyecto que opera con un laboratorio de la Universidad Nacional sede Manizales y trabaja junto con INNVESTIGA, el centro de desarrollo tecnológico de la UAM. Abren sus laboratorios y especialistas a las empresas con retos técnicos y conectan la investigación en materiales con la infraestructura IoT de FUTURA.",
       servicios: "Asesoría especializada para retos técnicos de empresas, caracterización de materiales y proyectos de desarrollo conjunto en materiales, alimentos, medio ambiente, metalmecánica, inteligencia artificial y big data, salud, diseño y prototipado, y biotecnología.",
       acceso: "Solicitud al correo servicioscdt_man@unal.edu.co o al +57 310 487 6582. Convocatoria anual «Hoy soy científico – versión empresas» para postular retos técnicos.",
       infraestructura: "Microscopía electrónica (STEM) y de fuerza atómica; difracción de rayos X; espectroscopía FTIR y UV-visible; dispersión dinámica de luz (DLS); análisis térmico (TGA y DSC); máquina universal de ensayos; sputtering por magnetrón; potenciostato. Laboratorios remotos para caracterizar materiales.",
       cifras: [["$7.260 M", "de inversión del SGR"], ["2", "centros aliados: UNAL Manizales y UAM"], ["10+", "equipos de caracterización de materiales"]],
       reconocimiento: "", contacto: "servicioscdt_man@unal.edu.co · @innvestigacdt", web: "https://innterfazcdt.co",
-      fuentes: [["CDT INNTERFAZ, sitio oficial", "https://innterfazcdt.co/"], ["INNTERFAZ e INNVESTIGA abren sus puertas a las empresas", "https://innterfazcdt.co/problemas-tecnicos-sin-resolver-dos-centros-de-desarrollo-tecnologico-abren-sus-puertas-a-las-empresas/"]]
+      fuentes: [["INNTERFAZ, sitio oficial", "https://innterfazcdt.co/"], ["INNTERFAZ e INNVESTIGA abren sus puertas a las empresas", "https://innterfazcdt.co/problemas-tecnicos-sin-resolver-dos-centros-de-desarrollo-tecnologico-abren-sus-puertas-a-las-empresas/"]]
     },
     {
       id: "CAL-02", corto: "U. de Caldas", nodo: "Universidad de Caldas", enfoque: "IA y salud",
@@ -115,7 +115,7 @@ window.CC_CAPACIDADES = {
       id: "CAL-09", corto: "LAPAIT · UNAL", nodo: "LAPAIT – Laboratorio Interfacultades de Prototipado Avanzado e Innovación Tecnológica (Universidad Nacional de Colombia, sede Manizales)", enfoque: "Prototipado 4.0",
       tipo: "lab", territorio: "Manizales, campus Palogrande", lin: ["L-8", "L-9", "L-14", "L-1"],
       lineas: ["Robótica e Industria 4.0", "IoT industrial e inteligencia artificial en el borde", "Gemelos digitales y realidad extendida", "Fabricación digital y metrología 3D", "Docencia CDIO/STEAM"],
-      diferencial: "Lleva las ideas de la universidad y de las empresas hasta un prototipo funcional y validado (TRL 5–6). Es la puerta de la Universidad Nacional para que las pymes de Caldas y el Eje Cafetero prueben robótica, IoT y gemelos digitales antes de invertir, y complementa la caracterización de materiales de INNTERFAZ y la infraestructura de FUTURA.",
+      diferencial: "Lleva las ideas de la universidad y de las empresas hasta un prototipo funcional y validado (TRL 5–6). Es la puerta de la Universidad Nacional para que las pymes de Caldas y el Eje Cafetero prueben robótica, IoT y gemelos digitales antes de invertir, y complementa la caracterización de materiales del proyecto INNTERFAZ y la infraestructura de FUTURA.",
       servicios: "Ingeniería inversa con escaneo y metrología 3D; corte láser CNC; gemelos digitales para validación predictiva; integración de robots SZGH y ABB (soldadura de 6 ejes y paletizado hasta 180 kg); automatización de laboratorios clínicos y de biotecnología; IIoT e IA en el borde para control de calidad; formación con realidad virtual y aumentada; consultoría en Industria 4.0 para pymes.",
       acceso: "Solicitud al correo cenprototipado_man@unal.edu.co o al +57 321 851 4862 (también por WhatsApp).",
       infraestructura: "Ocho áreas: impresión 3D (5 impresoras FDM y una de resina SLA Creality); realidad extendida (Oculus Quest 2, Pico 4, Oculus Go y HoloLens); estaciones de trabajo Lenovo ThinkStation para software y aprendizaje automático; kits de prototipado Fischertechnik (PLC, MQTT, OPC UA); robótica e Industria 4.0 (robot SZGH, brazo ABB Foundry Plus, plóter industrial y bancos de automatización); metrología 3D (escáneres Revopoint Mini 2 y Artec 3D); mesas de prototipado y coworking; banco de calibración y herramientas. Además, cortadora láser CNC DOWIN y router CNC; kits de sensores LoRaWAN y NB-IoT.",
