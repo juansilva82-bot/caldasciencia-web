@@ -52,7 +52,7 @@ window.CC_CAP_VIEW = (function () {
         <text x="${x}" y="${y + (n.ancla ? 16 : 16)}" text-anchor="middle" class="cp-ns${n.ancla ? " w" : ""}">${esc(n.enfoque)}</text></g>`;
     }).join("");
     const lista = D.enlaces.map(([a, b, t], i) => `<li data-a="${a}" data-b="${b}"><i>${i + 1}</i><span><b>${esc(nodo(a).corto)} → ${esc(nodo(b).corto)}</b>${esc(t)}</span></li>`).join("");
-    const leyenda = Object.values(D.tipos).map(t => `<span><i style="background:${t.c}"></i>${esc(t.t)}</span>`).join("");
+    const leyenda = Object.entries(D.tipos).filter(([k]) => D.nodos.some(n => n.tipo === k)).map(([, t]) => t).map(t => `<span><i style="background:${t.c}"></i>${esc(t.t)}</span>`).join("");
     return `<div class="cp-red card">
       <div class="cp-svg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Red de los nueve nodos: FUTURA en el centro y las universidades y centros a su alrededor, conectados por lo que intercambian">${edges}${nodes}</svg>
         <div class="cp-ley">${leyenda}</div></div>
