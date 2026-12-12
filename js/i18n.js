@@ -140,7 +140,7 @@
     document.documentElement.classList.add("cc-i18n-wait");
     setTimeout(reveal, 2500); // nunca dejar la página oculta
     var s = document.createElement("script");
-    s.src = "js/i18n-en.js?v=1";
+    s.src = "js/i18n-en.js?v=20261212b";
     s.onload = function () {
       EN = window.CC_EN || {};
       if (document.readyState === "loading") {
