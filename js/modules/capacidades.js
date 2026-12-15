@@ -179,6 +179,12 @@ window.CC_CAP_VIEW = (function () {
         ${shead("01", "h-cp1", "Un solo territorio, nueve nodos que se complementan", "Universidades, centros de investigación, un laboratorio de prototipado y un parque tecnológico que ya cuentan con infraestructura, datos y talento para los proyectos del Plan de Acción")}
         ${resumen(D)}
         ${red(D)}
+        <div class="cp-mapa">
+          <h3>Dónde están</h3>
+          <p>Para quien no conoce Caldas: los nueve nodos quedan en un radio de unos 12 km, en el eje Manizales–Villamaría–Chinchiná. Toque un punto o un nombre de la lista para ver qué hace cada uno.</p>
+          <iframe src="/mapa/?embed=1&lang=${window.CC_LANG === "en" ? "en" : "es"}" title="Mapa del ecosistema de CTeI de Caldas" loading="lazy"></iframe>
+          <a class="cp-mapa-full" href="/mapa/?lang=${window.CC_LANG === "en" ? "en" : "es"}" target="_blank" rel="noopener">Abrir el mapa en pantalla completa ↗</a>
+        </div>
       </div></section>
       <section class="band soft" aria-labelledby="h-cp2"><div class="wrap">
         ${shead("02", "h-cp2", "Fichas de capacidades", "Qué sabe hacer cada nodo, con qué cuenta, con quién se articula y a qué líneas del Plan aporta")}
