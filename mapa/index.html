@@ -11,18 +11,20 @@
 html,body{margin:0;height:100%;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
 .app{display:grid;grid-template-columns:340px 1fr;height:100vh;min-height:520px}
 aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#fff}
-.head{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
-.head h1{margin:0 0 4px;font-size:18px;line-height:1.25;color:var(--navy)}
-.head p{margin:0;font-size:13.5px;color:var(--muted)}
+.head{padding:18px 18px 14px;background:linear-gradient(135deg,#12294a 0%,#17839f 100%);color:#fff}
+.head h1{margin:0 0 6px;font-size:19px;line-height:1.25;color:#fff;letter-spacing:-.2px}
+.head p{margin:0;font-size:13px;color:rgba(255,255,255,.85)}
+.kp{display:flex;gap:8px;margin:12px 0 2px}.kp div{flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:7px 8px;text-align:center}.kp b{display:block;font-size:18px;line-height:1.1}.kp span{font-size:10.5px;opacity:.85}
 .leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.leg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;background:#fff}
+.leg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:99px;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .leg button[aria-pressed="false"]{opacity:.45}
 .leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .list{overflow-y:auto;flex:1;padding:6px 0}
-.it{all:unset;display:grid;grid-template-columns:12px 1fr;gap:10px;width:100%;box-sizing:border-box;padding:10px 18px;cursor:pointer;border-bottom:1px solid #f0f2f5}
+.it{all:unset;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 18px;cursor:pointer;border-bottom:1px solid #f0f2f5}
 .it:hover,.it.on{background:var(--soft)}
 .it:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
-.it i{width:12px;height:12px;border-radius:50%;margin-top:4px}
+.it i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}.it i svg{width:17px;height:17px;fill:#fff}
+.it em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--teal);background:#e6f3f6;border-radius:99px;padding:2px 8px;white-space:nowrap}
 .it b{display:block;font-size:14px;line-height:1.3}
 .it span{display:block;font-size:12.5px;color:var(--muted)}
 .mov{padding:12px 18px 14px;border-top:6px solid var(--soft)}
@@ -38,11 +40,17 @@ aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-
 .foot{padding:10px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
 .lang{float:right}.lang a{color:var(--teal);font-weight:600;text-decoration:none}
 #map{height:100%;min-height:420px;background:#e9eef2}
-.pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.pin.on{width:24px;height:24px;margin:-3px 0 0 -3px}
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .15s}
+.pin svg{transform:rotate(45deg);width:17px;height:17px;fill:#fff}
+.pin.on{transform:rotate(-45deg) scale(1.22)}
+.lbl{background:rgba(255,255,255,.95);border:0;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.25);font-weight:700;font-size:11.5px;color:var(--navy);padding:2px 7px}.lbl:before{display:none}
+.map-hide-lbl .lbl{display:none}
 .ref{width:10px;height:10px;border-radius:2px;background:#7a8794;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transform:rotate(45deg)}
 .leaflet-popup-content{margin:12px 14px;font:13.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .pp b{display:block;font-size:14.5px;color:var(--navy);margin-bottom:2px}
+.pp .gm{display:flex;gap:6px;margin-top:8px}.pp .gm a{flex:1;text-align:center;text-decoration:none;font-size:12px;font-weight:700;border-radius:8px;padding:7px 6px}.pp .gm a.g1{background:#1a73e8;color:#fff}.pp .gm a.g2{background:#e8f0fe;color:#1a73e8}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.tool .seg{display:flex;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.25);overflow:hidden}.tool .seg button{box-shadow:none;border-radius:0}.tool .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .pp .t{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:99px;padding:2px 8px;margin:2px 0 6px}
 .pp p{margin:0 0 6px}.pp small{color:var(--muted);display:block}
 .pp a{color:var(--teal);font-weight:600}
@@ -64,6 +72,7 @@ body.embed .head h1{font-size:16px}
     <div class="head">
       <h1 id="tt">Dónde está el ecosistema de CTeI de Caldas</h1>
       <p id="st">Universidades, centros de investigación y el parque tecnológico están en un radio de unos 12 km, en el eje Manizales–Villamaría–Chinchiná. La mayoría, a menos de 5 km del centro de Manizales.</p>
+      <div class="kp" id="kp"></div>
       <div class="leg" id="leg"></div>
     </div>
     <div class="list"><div id="list"></div><div class="mov" id="mov"></div></div>
@@ -71,17 +80,17 @@ body.embed .head h1{font-size:16px}
   </aside>
   <div class="mapw">
     <div id="map" role="region" aria-label="Mapa"></div>
-    <div class="tool"><button type="button" id="bAll">Todo Caldas</button><button type="button" id="bMzl">Manizales</button></div>
+    <div class="tool"><div class="seg"><button type="button" id="bMap" aria-pressed="true">Mapa</button><button type="button" id="bSat" aria-pressed="false">Satélite</button></div><button type="button" id="bAll">Todo Caldas</button><button type="button" id="bMzl">Manizales</button></div>
   </div>
 </div>
-<script src="leaflet.js"></script>
-<script src="actores.js"></script>
+<script src="leaflet.js?v=20261216"></script>
+<script src="actores.js?v=20261216"></script>
 <script>
 (function(){
   var Q=new URLSearchParams(location.search),ql=Q.get("lang"),L0=ql==="en"||ql==="es"?ql:((navigator.language||"es").slice(0,2)==="en"?"en":"es");
   if(Q.has("embed"))document.body.classList.add("embed");
-  var T={es:{tt:"Dónde está el ecosistema de CTeI de Caldas",st:"Universidades, centros de investigación y el parque tecnológico están en un radio de unos 12 km, en el eje Manizales–Villamaría–Chinchiná. La mayoría, a menos de 5 km del centro de Manizales.",ft:"Ubicaciones de referencia a nivel de sede; el trazado del transporte es esquemático. Distancias en línea recta desde el centro de Manizales.",all:"Todo el eje",mzl:"Manizales",web:"Sitio web",km:" km del centro de Manizales",ctr:"en el centro de Manizales",ref:"Punto de referencia",other:"English",tr:"Transporte",como:"Cómo llegar",mov:"Cómo moverse",esq:"trazado esquemático",est:"Estación de cable aéreo"},
-         en:{tt:"Where Caldas's science and innovation ecosystem is",st:"Universities, research centers and the technology park sit within about 12 km of each other, along the Manizales–Villamaría–Chinchiná axis. Most are less than 5 km from downtown Manizales.",ft:"Reference locations at campus level; transport routes are schematic. Straight-line distances from downtown Manizales.",all:"Whole axis",mzl:"Manizales",web:"Website",km:" km from downtown Manizales",ctr:"in downtown Manizales",ref:"Reference point",other:"Español",tr:"Transport",como:"Getting there",mov:"Getting around",esq:"schematic route",est:"Cable car station"}};
+  var T={es:{tt:"Dónde está el ecosistema de CTeI de Caldas",st:"Universidades, centros de investigación y el parque tecnológico están en un radio de unos 12 km, en el eje Manizales–Villamaría–Chinchiná. La mayoría, a menos de 5 km del centro de Manizales.",ft:"Ubicaciones de referencia a nivel de sede; el trazado del transporte es esquemático. Distancias en línea recta desde el centro de Manizales.",all:"Todo el eje",mzl:"Manizales",web:"Sitio web",km:" km del centro de Manizales",ctr:"en el centro de Manizales",ref:"Punto de referencia",other:"English",tr:"Transporte",como:"Cómo llegar",mov:"Cómo moverse",esq:"trazado esquemático",est:"Estación de cable aéreo",gm:"Ver en Google Maps",gd:"Cómo llegar",map:"Mapa",sat:"Satélite",k1:"nodos",k2:"km de radio",k3:"líneas de cable"},
+         en:{tt:"Where Caldas's science and innovation ecosystem is",st:"Universities, research centers and the technology park sit within about 12 km of each other, along the Manizales–Villamaría–Chinchiná axis. Most are less than 5 km from downtown Manizales.",ft:"Reference locations at campus level; transport routes are schematic. Straight-line distances from downtown Manizales.",all:"Whole axis",mzl:"Manizales",web:"Website",km:" km from downtown Manizales",ctr:"in downtown Manizales",ref:"Reference point",other:"Español",tr:"Transport",como:"Getting there",mov:"Getting around",esq:"schematic route",est:"Cable car station",gm:"Open in Google Maps",gd:"Directions",map:"Map",sat:"Satellite",k1:"nodes",k2:"km radius",k3:"cable car lines"}};
   var lang=L0,t=T[lang],D=window.MAPA_ACTORES;
   document.documentElement.lang=lang;document.title=t.tt;
   ["tt","st","ft"].forEach(function(k){document.getElementById(k).textContent=t[k]});
@@ -93,8 +102,19 @@ body.embed .head h1{font-size:16px}
   function km(a){var R=6371,toR=Math.PI/180,dLa=(a.lat-base.lat)*toR,dLo=(a.lng-base.lng)*toR,x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(base.lat*toR)*Math.cos(a.lat*toR)*Math.sin(dLo/2)*Math.sin(dLo/2);return 2*R*Math.asin(Math.sqrt(x))}
   function dist(a){var k=km(a);return k<1?t.ctr:(lang==="es"?k.toFixed(1).replace(".",","):k.toFixed(1))+t.km}
 
+  var ICO={parque:'<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>',
+    universidad:'<svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/></svg>',
+    centro:'<svg viewBox="0 0 24 24"><path d="M9 2h6v2h-1v5.3l5.6 9.4A2.2 2.2 0 0117.7 22H6.3a2.2 2.2 0 01-1.9-3.3L10 9.3V4H9zm3 9.2L8.3 17h7.4z"/></svg>',
+    lab:'<svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7 7 0 00-1.7-1L15 3h-4l-.4 2.9a7 7 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 001.7 1L11 21h4l.4-2.9a7 7 0 001.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg>'};
+  var gmS=function(a){return"https://www.google.com/maps/search/?api=1&query="+a.lat+","+a.lng},gmD=function(a){return"https://www.google.com/maps/dir/?api=1&destination="+a.lat+","+a.lng};
   var map=L.map("map",{zoomControl:true,scrollWheelZoom:!Q.has("embed")});
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  var OSM='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+  var B1=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:OSM+' &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  var B2=L.layerGroup([L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"}),L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:OSM+' &copy; CARTO'})]);
+  var bM=document.getElementById("bMap"),bS=document.getElementById("bSat");bM.textContent=t.map;bS.textContent=t.sat;
+  function base_(sat){if(sat){map.removeLayer(B1);B2.addTo(map)}else{map.removeLayer(B2);B1.addTo(map)}bM.setAttribute("aria-pressed",String(!sat));bS.setAttribute("aria-pressed",String(sat))}
+  bM.onclick=function(){base_(false)};bS.onclick=function(){base_(true)};
+  function lblz(){document.getElementById("map").classList.toggle("map-hide-lbl",map.getZoom()<13)}map.on("zoomend",lblz);
   map.on("click",function(){map.scrollWheelZoom.enable()});
 
   D.referencias.forEach(function(r){L.marker([r.lat,r.lng],{icon:L.divIcon({className:"",html:'<div class="ref"></div>',iconSize:[10,10],iconAnchor:[5,5]}),title:r.n[lang],keyboard:false}).addTo(map).bindTooltip(r.n[lang],{direction:"right",offset:[6,0]}).bindPopup('<div class="pp"><b>'+esc(r.n[lang])+'</b><small>'+t.ref+'</small></div>')});
@@ -116,9 +136,9 @@ body.embed .head h1{font-size:16px}
   if(X){var bt=document.createElement("button");bt.type="button";bt.setAttribute("aria-pressed","true");bt.innerHTML='<i style="background:#d9480f;border-radius:2px;height:4px;width:14px"></i>'+t.tr;
     bt.onclick=function(){var v=bt.getAttribute("aria-pressed")!=="true";bt.setAttribute("aria-pressed",String(v));if(v)TR.addTo(map);else map.removeLayer(TR)};leg.appendChild(bt)}
   D.actores.forEach(function(a){
-    var c=D.tipos[a.tipo].c,ic=function(sel){return L.divIcon({className:"",html:'<div class="pin'+(sel?" on":"")+'" style="background:'+c+'"></div>',iconSize:[18,18],iconAnchor:[9,9],popupAnchor:[0,-8]})};
-    var m=L.marker([a.lat,a.lng],{icon:ic(false),title:a.n[lang],riseOnHover:true});
-    m.bindPopup('<div class="pp"><b>'+esc(a.n[lang])+'</b><span class="t" style="background:'+c+'">'+esc(D.tipos[a.tipo][lang])+'</span><p>'+esc(a.d[lang])+'</p>'+(a.como?'<div class="como"><b>'+t.como+':</b> '+esc(a.como[lang])+'</div>':'')+'<small>'+esc(a.mun)+" · "+esc(dist(a))+'</small>'+(a.web?'<small><a href="'+esc(a.web)+'" target="_blank" rel="noopener">'+t.web+' ↗</a></small>':"")+"</div>",{maxWidth:280});
+    var c=D.tipos[a.tipo].c,ic=function(sel){return L.divIcon({className:"",html:'<div class="pin'+(sel?" on":"")+'" style="background:'+c+'">'+ICO[a.tipo]+'</div>',iconSize:[34,34],iconAnchor:[17,40],popupAnchor:[0,-38],tooltipAnchor:[14,-22]})};
+    var m=L.marker([a.lat,a.lng],{icon:ic(false),title:a.n[lang],riseOnHover:true});if(a.s)m.bindTooltip(a.s,{permanent:true,direction:({unal:"top",ucaldas:"left"})[a.id]||"right",className:"lbl"});
+    m.bindPopup('<div class="pp"><b>'+esc(a.n[lang])+'</b><span class="t" style="background:'+c+'">'+esc(D.tipos[a.tipo][lang])+'</span><p>'+esc(a.d[lang])+'</p>'+(a.como?'<div class="como"><b>'+t.como+':</b> '+esc(a.como[lang])+'</div>':'')+'<small>'+esc(a.mun)+" · "+esc(dist(a))+'</small>'+(a.web?'<small><a href="'+esc(a.web)+'" target="_blank" rel="noopener">'+t.web+' ↗</a></small>':"")+'<div class="gm"><a class="g1" href="'+gmD(a)+'" target="_blank" rel="noopener">'+t.gd+'</a><a class="g2" href="'+gmS(a)+'" target="_blank" rel="noopener">'+t.gm+'</a></div></div>',{maxWidth:280});
     m.on("popupopen",function(){m.setIcon(ic(true));sel(a.id)});m.on("popupclose",function(){m.setIcon(ic(false));sel(null)});
     M[a.id]=m;
   });
@@ -128,11 +148,12 @@ body.embed .head h1{font-size:16px}
     D.actores.slice().sort(function(a,b){return km(a)-km(b)}).forEach(function(a){
       var vis=on[a.tipo];if(vis)M[a.id].addTo(map);else map.removeLayer(M[a.id]);if(!vis)return;
       var b=document.createElement("button");b.type="button";b.className="it";b.dataset.id=a.id;
-      b.innerHTML='<i style="background:'+D.tipos[a.tipo].c+'"></i><div><b>'+esc(a.n[lang])+'</b><span>'+esc(a.mun)+" · "+esc(dist(a))+"</span></div>";
+      var kk=km(a);b.innerHTML='<i style="background:'+D.tipos[a.tipo].c+'">'+ICO[a.tipo]+'</i><div><b>'+esc(a.n[lang])+'</b><span>'+esc(a.mun)+" · "+esc(D.tipos[a.tipo][lang])+'</span></div><em>'+(kk<1?"0 km":(lang==="es"?kk.toFixed(1).replace(".",","):kk.toFixed(1))+" km")+"</em>";
       b.onclick=function(){map.flyTo([a.lat,a.lng],Math.max(map.getZoom(),15),{duration:.6});setTimeout(function(){M[a.id].openPopup()},650)};
       list.appendChild(b)});
   }
-  draw();
+  draw();lblz();
+  var mx=Math.max.apply(null,D.actores.map(km));document.getElementById("kp").innerHTML='<div><b>'+D.actores.length+'</b><span>'+t.k1+'</span></div><div><b>'+Math.round(mx)+'</b><span>'+t.k2+'</span></div><div><b>'+(X?X.cable.length:0)+'</b><span>'+t.k3+'</span></div>';
   function fitAll(){map.fitBounds(L.latLngBounds(D.actores.map(function(a){return[a.lat,a.lng]}).concat([[base.lat,base.lng]])).pad(.12))}
   function fitMzl(){map.fitBounds(L.latLngBounds(D.actores.filter(function(a){return a.mun==="Manizales"}).map(function(a){return[a.lat,a.lng]}).concat([[base.lat,base.lng]])).pad(.15))}
   document.getElementById("bAll").onclick=fitAll;document.getElementById("bMzl").onclick=fitMzl;
