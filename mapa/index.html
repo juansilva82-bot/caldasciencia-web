@@ -83,8 +83,8 @@ body.embed .head h1{font-size:16px}
     <div class="tool"><div class="seg"><button type="button" id="bMap" aria-pressed="true">Mapa</button><button type="button" id="bSat" aria-pressed="false">Satélite</button></div><button type="button" id="bAll">Todo Caldas</button><button type="button" id="bMzl">Manizales</button></div>
   </div>
 </div>
-<script src="leaflet.js?v=20261216"></script>
-<script src="actores.js?v=20261216"></script>
+<script src="leaflet.js?v=20261216b"></script>
+<script src="actores.js?v=20261216b"></script>
 <script>
 (function(){
   var Q=new URLSearchParams(location.search),ql=Q.get("lang"),L0=ql==="en"||ql==="es"?ql:((navigator.language||"es").slice(0,2)==="en"?"en":"es");
@@ -137,7 +137,7 @@ body.embed .head h1{font-size:16px}
     bt.onclick=function(){var v=bt.getAttribute("aria-pressed")!=="true";bt.setAttribute("aria-pressed",String(v));if(v)TR.addTo(map);else map.removeLayer(TR)};leg.appendChild(bt)}
   D.actores.forEach(function(a){
     var c=D.tipos[a.tipo].c,ic=function(sel){return L.divIcon({className:"",html:'<div class="pin'+(sel?" on":"")+'" style="background:'+c+'">'+ICO[a.tipo]+'</div>',iconSize:[34,34],iconAnchor:[17,40],popupAnchor:[0,-38],tooltipAnchor:[14,-22]})};
-    var m=L.marker([a.lat,a.lng],{icon:ic(false),title:a.n[lang],riseOnHover:true});if(a.s)m.bindTooltip(a.s,{permanent:true,direction:({unal:"top",ucaldas:"left"})[a.id]||"right",className:"lbl"});
+    var m=L.marker([a.lat,a.lng],{icon:ic(false),title:a.n[lang],riseOnHover:true});if(a.s)m.bindTooltip(a.s,{permanent:true,direction:({unal:"top",ucaldas:"left",unalnubia:"left"})[a.id]||"right",className:"lbl"});
     m.bindPopup('<div class="pp"><b>'+esc(a.n[lang])+'</b><span class="t" style="background:'+c+'">'+esc(D.tipos[a.tipo][lang])+'</span><p>'+esc(a.d[lang])+'</p>'+(a.como?'<div class="como"><b>'+t.como+':</b> '+esc(a.como[lang])+'</div>':'')+'<small>'+esc(a.mun)+" · "+esc(dist(a))+'</small>'+(a.web?'<small><a href="'+esc(a.web)+'" target="_blank" rel="noopener">'+t.web+' ↗</a></small>':"")+'<div class="gm"><a class="g1" href="'+gmD(a)+'" target="_blank" rel="noopener">'+t.gd+'</a><a class="g2" href="'+gmS(a)+'" target="_blank" rel="noopener">'+t.gm+'</a></div></div>',{maxWidth:280});
     m.on("popupopen",function(){m.setIcon(ic(true));sel(a.id)});m.on("popupclose",function(){m.setIcon(ic(false));sel(null)});
     M[a.id]=m;
