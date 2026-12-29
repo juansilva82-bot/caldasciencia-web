@@ -187,7 +187,7 @@ window.CC_CAP_VIEW = (function () {
     const cuerpo = "Hola. Me interesa trabajar con estas capacidades del Catálogo de Capacidades Tecnológicas Territoriales de Caldas:\n\n" + L.map((it, i) => `${i + 1}. ${it.t} (${nodo(it.n).corto})`).join("\n") + "\n\nEmpresa u organización:\nNombre y cargo:\nTeléfono:\nQué quiero resolver:\n";
     const para = [...new Set(L.map(it => nodo(it.n).contacto).filter(Boolean).filter(c => c.includes("@")))].concat(D.contacto).filter((v, i, a) => a.indexOf(v) === i);
     box.innerHTML = `<div><b>Mi lista de interés · ${L.length}</b><span>${L.map(it => esc(it.t)).join(" · ")}</span></div>
-      <div class="cb-acts"><a class="btn lime" href="mailto:${encodeURIComponent(D.contacto)}?subject=${encodeURIComponent("Interés en capacidades tecnológicas de Caldas")}&body=${encodeURIComponent(cuerpo)}">Enviar mi interés</a><button type="button" class="btn ghost" data-mia="copiar">Copiar lista</button><button type="button" class="btn ghost" data-mia="vaciar">Vaciar</button></div>`;
+      <div class="cb-acts"><a class="btn lime" href="#necesidad" data-mia="reg">Registrar mi necesidad con esta lista</a><a class="btn ghost" href="mailto:${encodeURIComponent(D.contacto)}?subject=${encodeURIComponent("Interés en capacidades tecnológicas de Caldas")}&body=${encodeURIComponent(cuerpo)}">Enviar por correo</a><button type="button" class="btn ghost" data-mia="copiar">Copiar lista</button><button type="button" class="btn ghost" data-mia="vaciar">Vaciar</button></div>`;
     box.dataset.txt = cuerpo;
   }
   function cbBind(root, D) {
@@ -199,10 +199,11 @@ window.CC_CAP_VIEW = (function () {
       B.q = ""; q.value = ""; B.s = f.s || ""; B.k = f.k || ""; B.n = ""; root.querySelector("#cbS").value = B.s; root.querySelector("#cbK").value = B.k; root.querySelector("#cbN").value = "";
       root.querySelectorAll(".cb-retos button").forEach(x => x.classList.toggle("on", x === b)); cbRender(D); document.getElementById("cbCount").scrollIntoView({ behavior: "smooth", block: "start" }); });
     root.querySelector("#cbGrid").addEventListener("click", e => {
-      const a = e.target.closest("[data-add]"); if (a) { const id = a.dataset.add; MIA = MIA.includes(id) ? MIA.filter(x => x !== id) : MIA.concat(id); miaSet(MIA); cbRender(D); return; }
+      const a = e.target.closest("[data-add]"); if (a) { const id = a.dataset.add; MIA = MIA.includes(id) ? MIA.filter(x => x !== id) : MIA.concat(id); miaSet(MIA); cbRender(D); if (window.CC_DEM) window.CC_DEM.refrescarMarcadas(); return; }
       const g = e.target.closest("[data-go]"); if (g) abrir(g.dataset.go);
     });
     root.querySelector("#cbMia").addEventListener("click", e => { const b = e.target.closest("[data-mia]"); if (!b) return;
+      if (b.dataset.mia === "reg") { e.preventDefault(); if (window.CC_DEM) window.CC_DEM.refrescarMarcadas(); document.getElementById("necesidad").scrollIntoView({ behavior: "smooth" }); return; }
       if (b.dataset.mia === "vaciar") { MIA = []; miaSet(MIA); cbRender(D); }
       else { const t = document.getElementById("cbMia").dataset.txt || ""; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = "Copiada ✓"; }).catch(() => { b.textContent = "No se pudo copiar"; }); } });
     cbRender(D);
@@ -251,8 +252,17 @@ window.CC_CAP_VIEW = (function () {
         ${shead("01", "h-cp0", "¿Qué necesita resolver? Encuentre la capacidad en Caldas", "Busque por palabra, sector o tipo de capacidad: servicios técnicos, laboratorios, proyectos de I+D, datos y cómputo, formación y espacios. Marque las que le interesan y envíe su lista en un clic.")}
         ${buscador(D)}
       </div></section>
+      <section class="band soft" aria-labelledby="h-cpn" id="necesidad"><div class="wrap">
+        ${shead("02", "h-cpn", "Registre la necesidad de su empresa", "Cuéntenos qué quiere resolver. El catálogo calcula al instante qué capacidades de las universidades, centros y laboratorios de Caldas le sirven, y el equipo pone en contacto a su organización con ellos.")}
+        <div id="dmFormBox"></div>
+      </div></section>
+      <section class="band white" aria-labelledby="h-cpm"><div class="wrap">
+        ${shead("03", "h-cpm", "Matriz oferta–demanda", "Cómo se cruzan las necesidades de las empresas con lo que ofrece el territorio: dónde hay más demanda, qué capacidades se piden más y dónde conviene fortalecer la oferta.")}
+        <div id="dmMxBox"></div>
+        <div id="dmPanelBox"></div>
+      </div></section>
       <section class="band soft" aria-labelledby="h-cp1"><div class="wrap">
-        ${shead("02", "h-cp1", "Un solo territorio, nueve nodos que se complementan", "Universidades, centros de investigación, un laboratorio de prototipado y un parque tecnológico que ya cuentan con infraestructura, datos y talento para los proyectos del Plan de Acción")}
+        ${shead("04", "h-cp1", "Un solo territorio, nueve nodos que se complementan", "Universidades, centros de investigación, un laboratorio de prototipado y un parque tecnológico que ya cuentan con infraestructura, datos y talento para los proyectos del Plan de Acción")}
         ${resumen(D)}
         ${red(D)}
         <div class="cp-mapa">
@@ -263,16 +273,16 @@ window.CC_CAP_VIEW = (function () {
         </div>
       </div></section>
       <section class="band white" aria-labelledby="h-cp2"><div class="wrap">
-        ${shead("03", "h-cp2", "Fichas de capacidades", "Qué sabe hacer cada nodo, con qué cuenta, con quién se articula y a qué líneas del Plan aporta")}
+        ${shead("05", "h-cp2", "Fichas de capacidades", "Qué sabe hacer cada nodo, con qué cuenta, con quién se articula y a qué líneas del Plan aporta")}
         ${filtros(D)}
         ${fichas(D)}
       </div></section>
       <section class="band soft" aria-labelledby="h-cp3"><div class="wrap">
-        ${shead("04", "h-cp3", "Las capacidades frente a las 14 líneas del Plan", "Dónde aporta cada nodo en las tres misiones del Plan de Acción 2026–2033")}
+        ${shead("06", "h-cp3", "Las capacidades frente a las 14 líneas del Plan", "Dónde aporta cada nodo en las tres misiones del Plan de Acción 2026–2033")}
         ${matriz(D)}
       </div></section>
       <section class="band white" aria-labelledby="h-cp4"><div class="wrap">
-        ${shead("05", "h-cp4", "Cómo usar el catálogo", "Un punto de entrada único para alianzas, instalación de empresas, cooperación internacional y formulación de proyectos de CTeI")}
+        ${shead("07", "h-cp4", "Cómo usar el catálogo", "Un punto de entrada único para alianzas, instalación de empresas, cooperación internacional y formulación de proyectos de CTeI")}
         ${usos()}
         ${plantilla(D)}
         <div class="cp-cta">
@@ -283,6 +293,7 @@ window.CC_CAP_VIEW = (function () {
       </div></section>`;
     bind(root);
     cbBind(root, D);
+    if (window.CC_DEM) window.CC_DEM.mount(root);
     done = true;
   }
 
