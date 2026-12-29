@@ -136,6 +136,78 @@ window.CC_CAP_VIEW = (function () {
     </details>`;
   }
 
+  /* ---------- Buscador de capacidades (nivel servicio) ---------- */
+  const B = { q: "", s: "", k: "", n: "" };
+  const MIA_KEY = "cc.cap.mi";
+  const miaGet = () => { try { return JSON.parse(localStorage.getItem(MIA_KEY) || "[]"); } catch (e) { return []; } };
+  const miaSet = a => { try { localStorage.setItem(MIA_KEY, JSON.stringify(a)); } catch (e) {} };
+  let MIA = [];
+  const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const itemId = it => it.n + ":" + it.t;
+  function buscador(D) {
+    const I = window.CC_CAP_ITEMS; if (!I) return "";
+    MIA = miaGet();
+    const nodos = [...D.nodos].sort((a, b) => a.corto.localeCompare(b.corto, "es"));
+    const nSect = Object.keys(I.sectores).length;
+    return `<div class="cb-kpis"><div><b>${I.items.length}</b><span>capacidades concretas</span></div><div><b>${D.nodos.length}</b><span>nodos que las ofrecen</span></div><div><b>${nSect}</b><span>sectores y retos</span></div><div><b>${Object.keys(I.tipos).length}</b><span>tipos: servicios, laboratorios, I+D, datos, formación y espacios</span></div></div>
+      <div class="cb-retos"><span>Empiece por su necesidad:</span>${I.retos.map(([t], i) => `<button type="button" data-reto="${i}">${esc(t)}</button>`).join("")}</div>
+      <div class="cb-bar">
+        <label class="cb-q"><span class="sr">Buscar</span><input type="search" id="cbQ" placeholder="Buscar: robots, rayos X, datos, café, prótesis, ciberseguridad…" autocomplete="off"></label>
+        <label><span>Sector o reto</span><select id="cbS"><option value="">Todos</option>${Object.entries(I.sectores).map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join("")}</select></label>
+        <label><span>Tipo</span><select id="cbK"><option value="">Todos</option>${Object.entries(I.tipos).map(([k, [t]]) => `<option value="${k}">${esc(t)}</option>`).join("")}</select></label>
+        <label><span>Nodo</span><select id="cbN"><option value="">Todos</option>${nodos.map(n => `<option value="${n.id}">${esc(n.corto)}</option>`).join("")}</select></label>
+      </div>
+      <p class="cb-count" id="cbCount" aria-live="polite"></p>
+      <div class="cb-grid" id="cbGrid"></div>
+      <div class="cb-mia" id="cbMia" hidden></div>`;
+  }
+  function cbRender(D) {
+    const I = window.CC_CAP_ITEMS, g = document.getElementById("cbGrid"); if (!I || !g) return;
+    const q = norm(B.q).split(/\s+/).filter(Boolean);
+    const nodo = id => D.nodos.find(n => n.id === id) || {};
+    const R = I.items.filter(it => {
+      if (B.s && !it.s.includes(B.s)) return false; if (B.k && it.k !== B.k) return false; if (B.n && it.n !== B.n) return false;
+      if (!q.length) return true; const h = norm([it.t, it.d, nodo(it.n).corto, nodo(it.n).nodo, it.s.map(x => I.sectores[x]).join(" "), I.tipos[it.k][0]].join(" "));
+      return q.every(w => h.includes(w));
+    });
+    document.getElementById("cbCount").textContent = R.length === I.items.length ? `Las ${R.length} capacidades del inventario` : `${R.length} ${R.length === 1 ? "capacidad coincide" : "capacidades coinciden"} con su búsqueda`;
+    g.innerHTML = R.map(it => { const n = nodo(it.n), [tt, tc] = I.tipos[it.k], on = MIA.includes(itemId(it));
+      return `<article class="cb-card" style="--c:${tc}"><span class="cb-k">${esc(tt)}</span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>
+        <p class="cb-s">${it.s.map(x => `<span>${esc(I.sectores[x])}</span>`).join("")}</p>
+        <div class="cb-ft"><button type="button" class="cb-n" data-go="${it.n}" title="Ver la ficha del nodo">${esc(n.corto || it.n)} →</button>
+        <button type="button" class="cb-add${on ? " on" : ""}" data-add="${esc(itemId(it))}" aria-pressed="${on}">${on ? "✓ En mi lista" : "+ Me interesa"}</button></div></article>`; }).join("")
+      || `<p class="cp-vacio">No encontramos esa capacidad todavía. Escríbanos y la buscamos en el ecosistema.</p>`;
+    cbMia(D);
+  }
+  function cbMia(D) {
+    const box = document.getElementById("cbMia"), I = window.CC_CAP_ITEMS; if (!box) return;
+    const L = MIA.map(id => I.items.find(it => itemId(it) === id)).filter(Boolean);
+    box.hidden = !L.length; if (!L.length) { box.innerHTML = ""; return; }
+    const nodo = id => (D.nodos.find(n => n.id === id) || {});
+    const cuerpo = "Hola. Me interesa trabajar con estas capacidades del Catálogo de Capacidades Tecnológicas Territoriales de Caldas:\n\n" + L.map((it, i) => `${i + 1}. ${it.t} (${nodo(it.n).corto})`).join("\n") + "\n\nEmpresa u organización:\nNombre y cargo:\nTeléfono:\nQué quiero resolver:\n";
+    const para = [...new Set(L.map(it => nodo(it.n).contacto).filter(Boolean).filter(c => c.includes("@")))].concat(D.contacto).filter((v, i, a) => a.indexOf(v) === i);
+    box.innerHTML = `<div><b>Mi lista de interés · ${L.length}</b><span>${L.map(it => esc(it.t)).join(" · ")}</span></div>
+      <div class="cb-acts"><a class="btn lime" href="mailto:${encodeURIComponent(D.contacto)}?subject=${encodeURIComponent("Interés en capacidades tecnológicas de Caldas")}&body=${encodeURIComponent(cuerpo)}">Enviar mi interés</a><button type="button" class="btn ghost" data-mia="copiar">Copiar lista</button><button type="button" class="btn ghost" data-mia="vaciar">Vaciar</button></div>`;
+    box.dataset.txt = cuerpo;
+  }
+  function cbBind(root, D) {
+    const set = (k, v) => { B[k] = v; cbRender(D); };
+    const q = root.querySelector("#cbQ"); if (!q) return;
+    q.addEventListener("input", () => set("q", q.value));
+    [["#cbS", "s"], ["#cbK", "k"], ["#cbN", "n"]].forEach(([id, k]) => root.querySelector(id).addEventListener("change", e => set(k, e.target.value)));
+    root.querySelector(".cb-retos").addEventListener("click", e => { const b = e.target.closest("[data-reto]"); if (!b) return; const f = window.CC_CAP_ITEMS.retos[+b.dataset.reto][1];
+      B.q = ""; q.value = ""; B.s = f.s || ""; B.k = f.k || ""; B.n = ""; root.querySelector("#cbS").value = B.s; root.querySelector("#cbK").value = B.k; root.querySelector("#cbN").value = "";
+      root.querySelectorAll(".cb-retos button").forEach(x => x.classList.toggle("on", x === b)); cbRender(D); document.getElementById("cbCount").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    root.querySelector("#cbGrid").addEventListener("click", e => {
+      const a = e.target.closest("[data-add]"); if (a) { const id = a.dataset.add; MIA = MIA.includes(id) ? MIA.filter(x => x !== id) : MIA.concat(id); miaSet(MIA); cbRender(D); return; }
+      const g = e.target.closest("[data-go]"); if (g) abrir(g.dataset.go);
+    });
+    root.querySelector("#cbMia").addEventListener("click", e => { const b = e.target.closest("[data-mia]"); if (!b) return;
+      if (b.dataset.mia === "vaciar") { MIA = []; miaSet(MIA); cbRender(D); }
+      else { const t = document.getElementById("cbMia").dataset.txt || ""; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = "Copiada ✓"; }).catch(() => { b.textContent = "No se pudo copiar"; }); } });
+    cbRender(D);
+  }
+
   /* ---------- Interacción ---------- */
   function aplicar() {
     let vis = 0;
@@ -175,8 +247,12 @@ window.CC_CAP_VIEW = (function () {
     const root = document.getElementById("cpBody"), D = window.CC_CAPACIDADES;
     if (!root || !D || done) return;
     root.innerHTML = `
-      <section class="band white" aria-labelledby="h-cp1"><div class="wrap">
-        ${shead("01", "h-cp1", "Un solo territorio, nueve nodos que se complementan", "Universidades, centros de investigación, un laboratorio de prototipado y un parque tecnológico que ya cuentan con infraestructura, datos y talento para los proyectos del Plan de Acción")}
+      <section class="band white cb-band" aria-labelledby="h-cp0"><div class="wrap">
+        ${shead("01", "h-cp0", "¿Qué necesita resolver? Encuentre la capacidad en Caldas", "Busque por palabra, sector o tipo de capacidad: servicios técnicos, laboratorios, proyectos de I+D, datos y cómputo, formación y espacios. Marque las que le interesan y envíe su lista en un clic.")}
+        ${buscador(D)}
+      </div></section>
+      <section class="band soft" aria-labelledby="h-cp1"><div class="wrap">
+        ${shead("02", "h-cp1", "Un solo territorio, nueve nodos que se complementan", "Universidades, centros de investigación, un laboratorio de prototipado y un parque tecnológico que ya cuentan con infraestructura, datos y talento para los proyectos del Plan de Acción")}
         ${resumen(D)}
         ${red(D)}
         <div class="cp-mapa">
@@ -186,17 +262,17 @@ window.CC_CAP_VIEW = (function () {
           <a class="cp-mapa-full" href="/mapa/?lang=${window.CC_LANG === "en" ? "en" : "es"}" target="_blank" rel="noopener">Abrir el mapa en pantalla completa ↗</a>
         </div>
       </div></section>
-      <section class="band soft" aria-labelledby="h-cp2"><div class="wrap">
-        ${shead("02", "h-cp2", "Fichas de capacidades", "Qué sabe hacer cada nodo, con qué cuenta, con quién se articula y a qué líneas del Plan aporta")}
+      <section class="band white" aria-labelledby="h-cp2"><div class="wrap">
+        ${shead("03", "h-cp2", "Fichas de capacidades", "Qué sabe hacer cada nodo, con qué cuenta, con quién se articula y a qué líneas del Plan aporta")}
         ${filtros(D)}
         ${fichas(D)}
       </div></section>
-      <section class="band white" aria-labelledby="h-cp3"><div class="wrap">
-        ${shead("03", "h-cp3", "Las capacidades frente a las 14 líneas del Plan", "Dónde aporta cada nodo en las tres misiones del Plan de Acción 2026–2033")}
+      <section class="band soft" aria-labelledby="h-cp3"><div class="wrap">
+        ${shead("04", "h-cp3", "Las capacidades frente a las 14 líneas del Plan", "Dónde aporta cada nodo en las tres misiones del Plan de Acción 2026–2033")}
         ${matriz(D)}
       </div></section>
-      <section class="band soft" aria-labelledby="h-cp4"><div class="wrap">
-        ${shead("04", "h-cp4", "Cómo usar el catálogo", "Un punto de entrada único para alianzas, instalación de empresas, cooperación internacional y formulación de proyectos de CTeI")}
+      <section class="band white" aria-labelledby="h-cp4"><div class="wrap">
+        ${shead("05", "h-cp4", "Cómo usar el catálogo", "Un punto de entrada único para alianzas, instalación de empresas, cooperación internacional y formulación de proyectos de CTeI")}
         ${usos()}
         ${plantilla(D)}
         <div class="cp-cta">
@@ -206,6 +282,7 @@ window.CC_CAP_VIEW = (function () {
         <p class="hx-src" style="margin-top:18px">Fuente: ${esc(D.fuente)} y Ficha de Capacidades Territoriales, edición ${esc(D.edicion)}, actualizada el ${esc(D.actualizado)}. Las cifras de cada nodo son las del catálogo; el total departamental de grupos de investigación reconocidos (142) es el del diagnóstico P-02.</p>
       </div></section>`;
     bind(root);
+    cbBind(root, D);
     done = true;
   }
 

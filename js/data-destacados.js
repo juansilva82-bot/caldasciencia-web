@@ -16,7 +16,7 @@ window.CC_DEST = {
     { tipo: "dato", big: "1938", titulo: "Casi nueve décadas de datos del café",
       texto: "Cenicafé investiga sin interrupción desde 1938 y conserva series de rendimiento, clima y fitosanidad que, con BIOS y FUTURA, alimentan el agrotech cafetero.",
       fuente: "Catálogo de Capacidades 2026", link: "#capacidades", vistas: ["capacidades"] },
-    { tipo: "audaz", big: "8 nodos", titulo: "Un punto de entrada único al ecosistema",
+    { tipo: "audaz", big: "9 nodos", titulo: "Un punto de entrada único al ecosistema",
       texto: "Universidades, centros de investigación, un CDT y el Parque FUTURA reunidos en un catálogo común para formular proyectos de regalías y atraer cooperación.",
       fuente: "FUTURA · SUMA · Gobernación", link: "#capacidades", vistas: ["capacidades", "plan"] },
     { tipo: "audaz", big: "PAL 244", titulo: "Manizales, Distrito Especial del Conocimiento",
